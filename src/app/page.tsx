@@ -16,9 +16,26 @@ export default function Home() {
       {/* Navigation */}
       <header className={styles.header}>
         <div className={styles.navContainer}>
-          <div className={styles.logo}>
-            <span className={styles.logoIcon}></span>
-            Karo <span className="gradient-text">Pitch</span>
+          <div className={styles.logo} style={{ display: 'flex', alignItems: 'center', gap: '10px', lineHeight: 1 }}>
+            {/* Geometric cube icon — matches KaroStartup brand, recolored for dark theme */}
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Top face */}
+              <polygon points="18,2 34,11 18,20 2,11" fill="#e53935" />
+              {/* Left face */}
+              <polygon points="2,11 18,20 18,34 2,25" fill="#7c0000" opacity="0.9" />
+              {/* Right face */}
+              <polygon points="34,11 18,20 18,34 34,25" fill="#6366f1" opacity="0.85" />
+            </svg>
+            {/* Logo text */}
+            <span style={{ fontWeight: 800, fontSize: '1.15rem', letterSpacing: '-0.01em', display: 'flex', gap: '0px' }}>
+              <span style={{ color: '#ffffff' }}>KARO</span>
+              <span style={{
+                background: 'linear-gradient(135deg, #818cf8, #a78bfa)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}>PITCH</span>
+            </span>
           </div>
           
           <nav className={styles.navMenu}>
