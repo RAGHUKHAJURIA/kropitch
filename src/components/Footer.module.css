@@ -1,0 +1,222 @@
+.footer {
+    background: #050505;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle red-purple glow bottom left matching image */
+.footer::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 500px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    filter: blur(60px);
+    z-index: 0;
+}
+
+.inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Nav Columns --- */
+.navColumns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    padding-bottom: 4rem;
+}
+
+.col h4 {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 1.25rem;
+}
+
+.col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.col ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.col ul li a:hover {
+    color: white;
+}
+
+/* --- Divider --- */
+.divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin: 0 0 3rem 0;
+}
+
+/* --- Newsletter Row --- */
+.newsletterRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding-bottom: 3rem;
+}
+
+.newsletterText h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: white;
+}
+
+.newsletterText p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.6;
+    max-width: 380px;
+}
+
+.newsletterText p strong {
+    color: white;
+    font-weight: 600;
+}
+
+.newsletterForm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.inputRow {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    max-width: 480px;
+}
+
+.emailInput {
+    flex: 1;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px 0 0 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: none;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.emailInput::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.emailInput:focus {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.joinBtn {
+    padding: 0.85rem 1.5rem;
+    background: white;
+    color: #000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.joinBtn:hover {
+    background: #e0e0e0;
+}
+
+.agreeRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+}
+
+.agreeRow input[type="checkbox"] {
+    accent-color: #6366f1;
+    width: 14px;
+    height: 14px;
+}
+
+/* --- Bottom Bar --- */
+.divider2 {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 1.5rem;
+}
+
+.bottomBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.bottomBar a {
+    color: rgba(255, 255, 255, 0.35);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    margin-left: 1.5rem;
+}
+
+.bottomBar a:hover {
+    color: white;
+}
+
+.bottomLinks {
+    display: flex;
+}
+
+@media (max-width: 900px) {
+    .navColumns {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .newsletterRow {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .newsletterForm {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .navColumns {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bottomBar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}

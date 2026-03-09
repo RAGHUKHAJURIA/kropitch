@@ -1,0 +1,142 @@
+.scrollContainer {
+    position: relative;
+    height: 250vh;
+    /* Gives plenty of scrolling space to animate the text */
+    width: 100%;
+}
+
+.stickyContainer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4rem;
+    overflow: hidden;
+}
+
+.layoutGrid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 12rem;
+    /* Increased gap substantially to match the second reference distance */
+    width: 100%;
+}
+
+/* --- Left Side Visual --- */
+.visualSide {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.cardsContainer {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 350px;
+}
+
+.visualBox {
+    /* position is managed inline via framer-motion (relative vs absolute) */
+    background: #111111;
+    /* Solid background to prevent transparency overlap */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 3rem 2rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    will-change: transform, opacity;
+}
+
+.glowOrb {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: var(--brand);
+    filter: blur(80px);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.visualBadge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--brand);
+    margin-bottom: 1rem;
+}
+
+.visualTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.visualDesc {
+    color: var(--foreground-muted);
+    line-height: 1.6;
+}
+
+/* --- Right Side Text --- */
+.textSide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.textContainer {
+    max-width: 1000px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.2rem 0.5rem;
+    text-align: left;
+}
+
+.wordWrapper {
+    display: inline-flex;
+    position: relative;
+}
+
+.word {
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    color: var(--foreground);
+}
+
+@media (max-width: 992px) {
+    .layoutGrid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .visualSide {
+        justify-content: flex-start;
+    }
+
+    .visualBox {
+        max-width: 100%;
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .stickyContainer {
+        padding: 0 2rem;
+    }
+
+    .word {
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+    }
+}

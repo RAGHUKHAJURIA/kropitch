@@ -1,0 +1,108 @@
+.container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.core {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.coreNumber {
+    font-size: 3.5rem;
+    font-weight: 500;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.coreText {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0px;
+    margin-top: 4px;
+}
+
+.orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* solid thin line */
+    transform-style: preserve-3d;
+}
+
+.orbit1 {
+    width: 45%;
+    height: 45%;
+}
+
+.orbit2 {
+    width: 70%;
+    height: 70%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* solid match */
+}
+
+.orbit3 {
+    width: 95%;
+    height: 95%;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    /* dimmer outer ring */
+}
+
+.orbitItem {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: #0f172a;
+    /* dark slate to match premium dark theme */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    transform: translate(-50%, -50%);
+    /* perfectly center on tracking edge */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform-origin: center center;
+}
+
+.orbitItemGlow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    filter: blur(15px);
+    opacity: 0.4;
+    z-index: -1;
+}
+
+.orbitLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--foreground);
+    /* Optional: we can use actual images/icons instead of text for closer match */
+}
+
+.ambientGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 0;
+    pointer-events: none;
+}
